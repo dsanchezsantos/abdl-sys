@@ -10,6 +10,7 @@ use App\Models\Pagamento;
 use App\Models\Livro;
 use App\Services\NowigoService;
 use App\Exceptions\NowigoApiException;
+use Carbon\Carbon;
 use Illuminate\Bus\Batchable;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -26,6 +27,8 @@ class ProcessarPaginaVendaJob implements ShouldQueue
     protected int $feiraId;
     protected int $page;
     protected int $perPage;
+    protected ?string $dateBegin;
+    protected ?string $dateEnd;
 
     /**
      * O número de segundos que o job pode ser executado antes de expirar.
@@ -37,11 +40,18 @@ class ProcessarPaginaVendaJob implements ShouldQueue
     /**
      * Create a new job instance.
      */
-    public function __construct(int $feiraId, int $page, int $perPage = 100)
-    {
+    public function __construct(
+        int $feiraId,
+        int $page,
+        int $perPage = 100,
+        ?string $dateBegin = null,
+        ?string $dateEnd = null
+    ) {
         $this->feiraId = $feiraId;
         $this->page = $page;
         $this->perPage = $perPage;
+        $this->dateBegin = $dateBegin;
+        $this->dateEnd = $dateEnd;
         $this->onQueue('sync-nowigo');
     }
 
@@ -60,7 +70,10 @@ class ProcessarPaginaVendaJob implements ShouldQueue
 
             Log::debug("Processando Página {$this->page} para a Feira #{$this->feiraId}");
 
-            $response = $nowigo->buscarPagina($this->page, $this->perPage);
+            $begin = $this->dateBegin ? Carbon::parse($this->dateBegin) : null;
+            $end = $this->dateEnd ? Carbon::parse($this->dateEnd) : null;
+
+            $response = $nowigo->buscarPagina($this->page, $this->perPage, $begin, $end);
             $sales = $response['data'] ?? [];
 
             foreach ($sales as $saleHeader) {

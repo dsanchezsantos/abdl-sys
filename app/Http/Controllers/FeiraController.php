@@ -7,6 +7,7 @@ use App\Models\EditoraRepresentante;
 use App\Http\Requests\StoreFeiraRequest;
 use App\Http\Requests\UpdateFeiraRequest;
 use App\Enums\FeiraStatus;
+use Carbon\Carbon;
 use App\Jobs\SincronizarFeiraMaestroJob;
 use App\Jobs\ProcessarPaginaVendaJob;
 use App\Jobs\CalcularEstatisticasFeiraJob;
@@ -37,7 +38,10 @@ class FeiraController extends Controller
     public function store(StoreFeiraRequest $request)
     {
         $validated = $request->validated();
-        
+
+        $validated["data_inicio"] = Carbon::parse($validated["data_inicio"])->startOfDay();
+        $validated["data_fim"] = Carbon::parse($validated["data_fim"])->endOfDay();
+
         // Injeção de Regra de Negócio: Status Padrão PLANEJADA
         $validated["status"] = FeiraStatus::PLANEJADA;
 
@@ -58,6 +62,14 @@ class FeiraController extends Controller
         }
 
         $validated = $request->validated();
+
+        if (!empty($validated['data_inicio'])) {
+            $validated['data_inicio'] = Carbon::parse($validated['data_inicio'])->startOfDay();
+        }
+
+        if (!empty($validated['data_fim'])) {
+            $validated['data_fim'] = Carbon::parse($validated['data_fim'])->endOfDay();
+        }
 
         if (array_key_exists('api_password', $validated) && (is_null($validated['api_password']) || $validated['api_password'] === '')) {
             unset($validated['api_password']);

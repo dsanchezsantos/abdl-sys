@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Feira;
 use App\Exceptions\NowigoApiException;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Cache;
@@ -24,16 +25,29 @@ class NowigoService
 
     /**
      * Busca uma página de vendas (list).
+     * Permite sobrescrever o intervalo de datas para sincronizações parciais (backfill).
      */
-    public function buscarPagina(int $page, int $perPage = 100): array
-    {
+    public function buscarPagina(
+        int $page,
+        int $perPage = 100,
+        ?Carbon $dateBegin = null,
+        ?Carbon $dateEnd = null
+    ): array {
+        $inicio = $dateBegin
+            ? $dateBegin->copy()
+            : $this->feira->data_inicio->copy()->startOfDay();
+
+        $fim = $dateEnd
+            ? $dateEnd->copy()
+            : $this->feira->data_fim->copy()->endOfDay();
+
         $params = [
             'action' => 'list',
             'eventId' => $this->feira->evento_id_api,
             'userId' => $this->feira->user_id_api,
             'perPage' => $perPage,
-            'dateTimeBegin' => $this->feira->data_inicio->format('d/m/Y H:i:s'),
-            'dateTimeEnd' => $this->feira->data_fim->format('d/m/Y H:i:s'),
+            'dateTimeBegin' => $inicio->format('d/m/Y H:i:s'),
+            'dateTimeEnd' => $fim->format('d/m/Y H:i:s'),
             'search' => '',
             'page' => $page,
         ];
