@@ -19,7 +19,7 @@ class MergePdfsRelatorioJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public $timeout = 600;
+    public $timeout = 1200;
     public $tries = 1;
 
     protected $relatorio;
@@ -51,21 +51,20 @@ class MergePdfsRelatorioJob implements ShouldQueue
         try {
             Log::info("Iniciando Merge de {$this->totalChunks} chunks determinísticos para relatório #{$this->relatorio->id}");
 
-            // 1. Merge via Gotenberg
-            $finalPdfContent = $gotenberg->mergePdfs($chunkPaths);
-
-            // 2. Salvar no Storage Público (para download)
+            // 1. Definir destino final no Storage Público (para download)
             $filename = "relatorio_{$this->relatorio->id}_" . now()->format('Ymd_His') . ".pdf";
             $storagePath = "relatorios/{$filename}";
-            
-            Storage::disk('public')->put($storagePath, $finalPdfContent);
+            $absoluteDestinationPath = Storage::disk('public')->path($storagePath);
+
+            // 2. Merge hierárquico via Gotenberg gravando direto em disco (streaming)
+            $gotenberg->mergePdfsToFile($chunkPaths, $absoluteDestinationPath);
 
             // 3. Atualizar Model
             $duration = (int) ceil(microtime(true) - $startTime);
             $this->relatorio->update([
                 'status' => RelatorioStatus::CONCLUIDO,
                 'caminho_arquivo' => $storagePath,
-                'tamanho_bytes' => strlen($finalPdfContent),
+                'tamanho_bytes' => filesize($absoluteDestinationPath) ?: 0,
                 'tempo_execucao_segundos' => max(0, $duration),
             ]);
 
