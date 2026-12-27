@@ -95,6 +95,18 @@ export default function Show({ livro, estatisticas_feiras, vendas, feiras, filte
     const [minItems, setMinItems] = useState(filters.min_items || '');
     const [maxItems, setMaxItems] = useState(filters.max_items || '');
     const [box, setBox] = useState(filters.box || '');
+    const [filtersOpen, setFiltersOpen] = useState(false);
+
+    const activeFiltersCount = [
+        minValue,
+        maxValue,
+        startDate,
+        endDate,
+        saleType,
+        minItems,
+        maxItems,
+        box,
+    ].filter(Boolean).length;
 
     // Estados para edição
     const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -325,9 +337,47 @@ export default function Show({ livro, estatisticas_feiras, vendas, feiras, filte
                         <p className="text-xs text-primary/60">Lista de todas as vendas que possuem este livro no carrinho.</p>
                     </div>
 
-                    {/* Painel de Filtros */}
-                    <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-primary/5">
-                        <form onSubmit={handleSearchFilters} className="space-y-4">
+                    {/* Painel de Filtros (Acordeão fechado por padrão) */}
+                    <div className="bg-white rounded-2xl shadow-sm border border-primary/5 overflow-hidden">
+                        <div className="flex items-center justify-between gap-2 px-4 sm:px-6 py-3.5 sm:py-4">
+                            <button
+                                type="button"
+                                onClick={() => setFiltersOpen((open) => !open)}
+                                aria-expanded={filtersOpen}
+                                className="flex flex-1 items-center justify-between gap-3 text-left text-primary font-bold focus:outline-none"
+                            >
+                                <div className="flex items-center gap-2">
+                                    <span className="material-symbols-outlined text-[20px]">filter_alt</span>
+                                    <span className="text-xs sm:text-sm uppercase tracking-wider">Filtros de Busca</span>
+                                    {activeFiltersCount > 0 && (
+                                        <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-extrabold text-white">
+                                            {activeFiltersCount}
+                                        </span>
+                                    )}
+                                </div>
+                                <span
+                                    className={`material-symbols-outlined text-[22px] text-primary/60 transition-transform duration-200 ${
+                                        filtersOpen ? 'rotate-180' : ''
+                                    }`}
+                                >
+                                    expand_more
+                                </span>
+                            </button>
+
+                            {activeFiltersCount > 0 && (
+                                <button
+                                    type="button"
+                                    onClick={handleClearFilters}
+                                    className="shrink-0 text-[11px] sm:text-xs font-extrabold text-error hover:text-error/80 transition-colors flex items-center gap-1 pl-2 border-l border-slate-100"
+                                >
+                                    <span className="material-symbols-outlined text-[15px]">clear_all</span>
+                                    <span className="hidden sm:inline">Limpar</span>
+                                </button>
+                            )}
+                        </div>
+
+                        {filtersOpen && (
+                        <form onSubmit={handleSearchFilters} className="border-t border-slate-100 px-4 sm:px-6 pb-4 sm:pb-6 pt-4 space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                                 {/* Método de Pagamento */}
                                 <div>
@@ -454,10 +504,89 @@ export default function Show({ livro, estatisticas_feiras, vendas, feiras, filte
                                 </button>
                             </div>
                         </form>
+                        )}
                     </div>
 
                     <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-primary/5">
-                        <div className="overflow-x-auto">
+                        {/* Visualização em Cards (Mobile) */}
+                        <div className="md:hidden divide-y divide-slate-100">
+                            {vendas.data && vendas.data.length > 0 ? (
+                                vendas.data.map((venda) => {
+                                    const qtdLivros = venda.itens_venda?.reduce((sum, item) => sum + item.amount, 0) || 0;
+                                    return (
+                                        <div
+                                            key={venda.id}
+                                            onClick={() => setSelectedVenda(venda)}
+                                            className="p-4 space-y-3 bg-white active:bg-slate-50 cursor-pointer"
+                                        >
+                                            <div className="flex items-start justify-between gap-2">
+                                                <div className="min-w-0">
+                                                    <span className="font-mono text-sm font-bold text-primary block">
+                                                        #{venda.sell_number}
+                                                    </span>
+                                                    <span className="text-[11px] text-primary/60">
+                                                        {venda.date_hour
+                                                            ? new Date(venda.date_hour).toLocaleString("pt-BR", {
+                                                                  dateStyle: "short",
+                                                                  timeStyle: "short",
+                                                              })
+                                                            : "---"}
+                                                    </span>
+                                                </div>
+                                                <span className="font-mono text-sm font-extrabold text-primary shrink-0">
+                                                    {formatCurrency(venda.total_value)}
+                                                </span>
+                                            </div>
+
+                                            <div className="grid grid-cols-2 gap-2 text-xs">
+                                                <div>
+                                                    <span className="block text-[9px] font-bold uppercase tracking-widest text-primary/40">Caixa / PDV</span>
+                                                    <span className="font-semibold text-primary/80">{venda.box || '---'}</span>
+                                                </div>
+                                                <div>
+                                                    <span className="block text-[9px] font-bold uppercase tracking-widest text-primary/40">Qtd Itens</span>
+                                                    <span className="font-bold text-primary/80">{qtdLivros} {qtdLivros === 1 ? 'livro' : 'livros'}</span>
+                                                </div>
+                                            </div>
+
+                                            <div className="flex items-center justify-between gap-2 pt-0.5">
+                                                {venda.sale_type === 1 ? (
+                                                    <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-purple-50 text-purple-700 border border-purple-200 whitespace-nowrap">
+                                                        Múltiplos Pagamentos
+                                                    </span>
+                                                ) : venda.sale_type === -1 ? (
+                                                    <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap">
+                                                        Pagamento Único
+                                                    </span>
+                                                ) : (
+                                                    <span className="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-slate-50 text-slate-600 border border-slate-200 whitespace-nowrap">
+                                                        Não Informado
+                                                    </span>
+                                                )}
+                                                <button
+                                                    type="button"
+                                                    onClick={(e) => {
+                                                        e.stopPropagation();
+                                                        setSelectedVenda(venda);
+                                                    }}
+                                                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-primary/5 text-primary hover:bg-primary/10 transition-all active:scale-95 shrink-0"
+                                                >
+                                                    <span className="material-symbols-outlined text-[15px]">visibility</span>
+                                                    Detalhes
+                                                </button>
+                                            </div>
+                                        </div>
+                                    );
+                                })
+                            ) : (
+                                <div className="py-12 px-4 text-center text-primary/40 italic text-xs">
+                                    Nenhuma venda registrada contendo este livro.
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Visualização em Tabela (Tablet / Desktop) */}
+                        <div className="hidden md:block overflow-x-auto">
                             <table className="w-full text-left border-collapse">
                                 <thead>
                                     <tr className="bg-slate-50/50 border-b border-slate-100">
