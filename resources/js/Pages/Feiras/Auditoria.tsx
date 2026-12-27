@@ -30,6 +30,8 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
     }, [feira.nome]);
     const [selectedVenda, setSelectedVenda] = useState<any | null>(null);
     const [exportOpen, setExportOpen] = useState(false);
+    const [activeTab, setActiveTab] = useState<'dados' | 'vendas' | 'editoras'>('dados');
+    const [importOpen, setImportOpen] = useState(false);
 
     const [currentPage, setCurrentPage] = useState(1);
     const [editorasSearch, setEditorasSearch] = useState('');
@@ -234,10 +236,10 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
 
             {/* Banner Global de Sincronização */}
             {isSyncing && (
-                <div className="bg-primary px-8 py-3 flex items-center justify-between animate-pulse">
+                <div className="bg-primary px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-2 animate-pulse">
                     <div className="flex items-center gap-3 text-white">
-                        <span className="material-symbols-outlined animate-spin">sync</span>
-                        <p className="text-sm font-bold uppercase tracking-wider">
+                        <span className="material-symbols-outlined animate-spin shrink-0">sync</span>
+                        <p className="text-xs sm:text-sm font-bold uppercase tracking-wider">
                             Sincronização em andamento. Os dados serão atualizados automaticamente ao final do processo.
                         </p>
                     </div>
@@ -249,16 +251,16 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
 
             {/* Banner de Falha Parcial (Repescagem) */}
             {!isSyncing && feira.status_integridade === 'FALHA_PARCIAL' && (
-                <div className="bg-amber-500 px-8 py-3 flex items-center justify-between shadow-lg shadow-amber-500/20">
+                <div className="bg-amber-500 px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-amber-500/20">
                     <div className="flex items-center gap-3 text-white">
-                        <span className="material-symbols-outlined">warning</span>
-                        <p className="text-sm font-bold uppercase tracking-wider">
+                        <span className="material-symbols-outlined shrink-0">warning</span>
+                        <p className="text-xs sm:text-sm font-bold uppercase tracking-wider">
                             Sincronização concluída com avisos. Algumas páginas apresentaram instabilidade.
                         </p>
                     </div>
                     <button 
                         onClick={() => router.post(route('feiras.retry-sync', feira.id), {}, { only: ['feira', 'flash'], onSuccess: () => setIsSyncing(true) })}
-                        className="bg-white/20 hover:bg-white/30 text-white px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest transition-all active:scale-95 border border-white/40 flex items-center gap-2"
+                        className="bg-white/20 hover:bg-white/30 text-white px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest transition-all active:scale-95 border border-white/40 flex items-center gap-2 whitespace-nowrap"
                     >
                         <span className="material-symbols-outlined text-sm">refresh</span>
                         Repescar Dados Faltantes
@@ -267,22 +269,22 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
             )}
 
             {/* Header Interno da Página */}
-            <header className="flex justify-between items-center w-full px-8 py-4 sticky top-0 z-30 bg-[#faf8ff]/80 backdrop-blur-xl font-manrope font-semibold text-[#00246a]">
-                <div className="flex items-center gap-6">
-                    <div className="flex items-center gap-2 group/nome">
-                        <span className="text-on-surface/60 font-semibold text-sm">Feira Selecionada:</span>
+            <header className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-3 w-full px-4 sm:px-8 py-4 sticky top-16 lg:top-0 z-30 bg-[#faf8ff]/80 backdrop-blur-xl font-manrope font-semibold text-[#00246a] border-b border-primary/5">
+                <div className="flex items-center gap-3 min-w-0 flex-1">
+                    <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 group/nome w-full min-w-0">
+                        <span className="hidden sm:inline text-on-surface/60 font-semibold text-sm whitespace-nowrap">Feira Selecionada:</span>
                         <input
                             type="text"
                             value={nome}
                             onChange={(e) => setNome(e.target.value)}
                             disabled={isSyncing || isSavingNome}
-                            className="bg-transparent border border-transparent hover:border-slate-300 focus:bg-white focus:border-primary/30 focus:ring-0 rounded-lg px-2 py-1 transition-all outline-none font-extrabold text-xl tracking-tight text-on-surface w-64 md:w-96"
+                            className="bg-transparent border border-transparent hover:border-slate-300 focus:bg-white focus:border-primary/30 focus:ring-0 rounded-lg px-2 py-1 transition-all outline-none font-extrabold text-lg sm:text-xl tracking-tight text-on-surface min-w-0 flex-1 sm:flex-none sm:w-72 lg:w-96"
                         />
                         {nome !== feira.nome && (
                             <button
                                 onClick={handleSaveNome}
                                 disabled={isSavingNome}
-                                className="flex items-center gap-1 px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs font-bold transition-all active:scale-95 shadow-sm disabled:opacity-50"
+                                className="flex items-center gap-1 px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-lg text-xs font-bold transition-all active:scale-95 shadow-sm disabled:opacity-50 shrink-0"
                             >
                                 <span className="material-symbols-outlined text-sm">save</span>
                                 {isSavingNome ? 'Salvando...' : 'Salvar'}
@@ -291,24 +293,24 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
                         <button
                             type="button"
                             onClick={() => setShowEditModal(true)}
-                            className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-primary/20 text-primary hover:bg-primary/5 rounded-lg text-xs font-bold transition-all active:scale-95 shadow-sm"
+                            className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-primary/20 text-primary hover:bg-primary/5 rounded-lg text-xs font-bold transition-all active:scale-95 shadow-sm shrink-0"
                             title="Visualizar e editar todos os dados cadastrais da feira"
                         >
                             <span className="material-symbols-outlined text-sm">tune</span>
-                            <span>Editar Dados</span>
+                            <span className="hidden sm:inline">Editar Dados</span>
                         </button>
                     </div>
                 </div>
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2 sm:gap-4 shrink-0">
                     {/* Botão de Exportação Excel */}
-                    <div className="relative">
+                    <div className="relative flex-1 sm:flex-none">
                         <button
                             onClick={() => setExportOpen(!exportOpen)}
                             disabled={isSyncing}
-                            className={`flex items-center gap-2 px-5 py-2.5 bg-white border border-primary/20 text-primary rounded-lg font-bold text-sm hover:bg-primary/5 transition-all active:scale-95 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed`}
+                            className={`w-full sm:w-auto flex items-center justify-center gap-2 px-3 sm:px-5 py-2 sm:py-2.5 bg-white border border-primary/20 text-primary rounded-lg font-bold text-xs sm:text-sm hover:bg-primary/5 transition-all active:scale-95 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap`}
                         >
                             <span className="material-symbols-outlined text-sm">download</span>
-                            Exportar (.xlsx)
+                            <span>Exportar (.xlsx)</span>
                             <span className="material-symbols-outlined text-sm transition-transform duration-200" style={{ transform: exportOpen ? 'rotate(180deg)' : 'none' }}>keyboard_arrow_down</span>
                         </button>
  
@@ -355,7 +357,7 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
                     <button 
                         onClick={handleSync}
                         disabled={isSyncing}
-                        className={`flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-lg font-bold text-sm hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-primary/20 disabled:opacity-50 disabled:cursor-not-allowed`}
+                        className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-3 sm:px-5 py-2 sm:py-2.5 bg-primary text-white rounded-lg font-bold text-xs sm:text-sm hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-primary/20 disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap`}
                     >
                         <span className={`material-symbols-outlined text-sm ${isSyncing ? 'animate-spin' : ''}`}>sync</span>
                         {isSyncing ? 'Sincronizando...' : 'Sync Data'}
@@ -363,11 +365,45 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
                 </div>
             </header>
 
-            <main className={`p-8 min-h-screen transition-all duration-500 ${isSyncing ? 'opacity-60 grayscale-[0.2]' : ''}`}>
-                
+            <main className={`p-4 sm:p-8 min-h-screen transition-all duration-500 ${isSyncing ? 'opacity-60 grayscale-[0.2]' : ''}`}>
+                {/* Navegação por Abas */}
+                <div
+                    role="tablist"
+                    aria-label="Seções da auditoria"
+                    className="mb-6 grid grid-cols-3 gap-1 rounded-xl bg-slate-200/60 p-1 font-manrope sm:inline-flex sm:w-auto"
+                >
+                    {[
+                        { key: 'dados', label: 'Dados', icon: 'analytics' },
+                        { key: 'vendas', label: 'Vendas', icon: 'receipt_long' },
+                        { key: 'editoras', label: 'Editoras', icon: 'menu_book' },
+                    ].map((tab) => {
+                        const isActive = activeTab === tab.key;
+                        return (
+                            <button
+                                key={tab.key}
+                                type="button"
+                                role="tab"
+                                aria-selected={isActive}
+                                onClick={() => setActiveTab(tab.key as 'dados' | 'vendas' | 'editoras')}
+                                className={`flex items-center justify-center gap-1.5 rounded-lg px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-bold transition-all active:scale-[0.98] ${
+                                    isActive
+                                        ? 'bg-white text-primary shadow-sm'
+                                        : 'text-primary/60 hover:text-primary'
+                                }`}
+                            >
+                                <span className="material-symbols-outlined text-[18px]">{tab.icon}</span>
+                                <span>{tab.label}</span>
+                            </button>
+                        );
+                    })}
+                </div>
+
+                {/* Aba: Dados */}
+                {activeTab === 'dados' && (
+                <>
                 {/* Estado Inicial / Sem Dados */}
                 {!estatisticas && !isSyncing && (
-                    <div className="bg-primary/5 border-2 border-dashed border-primary/20 rounded-2xl p-12 flex flex-col items-center justify-center text-center mb-8">
+                    <div className="bg-primary/5 border-2 border-dashed border-primary/20 rounded-2xl p-6 sm:p-12 flex flex-col items-center justify-center text-center mb-6 sm:mb-8">
                         <div className="bg-white p-4 rounded-full shadow-lg mb-4 text-primary">
                             <span className="material-symbols-outlined text-4xl">database_off</span>
                         </div>
@@ -385,7 +421,7 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
                         <div className="flex justify-between items-start mb-4 relative z-10">
                             <div>
                                 <p className="text-xs font-bold uppercase tracking-widest text-primary/60 mb-1">Faturamento Auditado</p>
-                                <h3 className="text-3xl font-extrabold text-primary">
+                                <h3 className="text-2xl sm:text-3xl font-extrabold text-primary">
                                     {formatCurrency(estatisticas?.faturamento_bruto)}
                                 </h3>
                             </div>
@@ -440,7 +476,7 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
                 {/* Charts Section */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
                     {/* Formas de Pagamento (Donut) */}
-                    <div className="lg:col-span-4 bg-white p-8 rounded-2xl shadow-sm border border-primary/5">
+                    <div className="lg:col-span-4 bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-primary/5">
                         <h4 className="text-lg font-bold text-primary mb-8">Formas de Pagamento</h4>
                         <div className="flex flex-col items-center">
                             {estatisticas?.dados_graficos?.formas_pagamento ? (
@@ -501,7 +537,7 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
                     </div>
 
                     {/* Top Representantes (Bar Chart) */}
-                    <div className="lg:col-span-8 bg-white p-8 rounded-2xl shadow-sm border border-primary/5">
+                    <div className="lg:col-span-8 bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-primary/5">
                         <div className="flex justify-between items-center mb-8">
                             <h4 className="text-lg font-bold text-primary">Top 5 Representantes</h4>
                             <span className="text-xs font-bold text-primary px-3 py-1 bg-primary/5 rounded-full">Por Faturamento</span>
@@ -531,9 +567,15 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
                             )}
                         </div>
                     </div>
+                </div>
+                </>
+                )}
 
+                {/* Aba: Vendas */}
+                {activeTab === 'vendas' && (
+                <div className="space-y-6 sm:space-y-8 mb-16">
                     {/* Picos de Venda (Visual) */}
-                    <div className="lg:col-span-12 bg-white p-8 rounded-2xl shadow-sm border border-primary/5">
+                    <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-primary/5">
                         <div className="flex justify-between items-center mb-10">
                             <div>
                                 <h4 className="text-lg font-bold text-primary">Picos de Venda</h4>
@@ -562,11 +604,10 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
                             <div className="py-12 text-center text-primary/30 text-sm italic">Os dados de picos de venda serão calculados após a sincronização.</div>
                         )}
                     </div>
-                </div>
 
                 {/* Tables Section: Últimas Vendas */}
                 <div className="bg-white rounded-2xl shadow-sm overflow-hidden border border-primary/5">
-                    <div className="p-8 flex justify-between items-center border-b border-slate-50">
+                    <div className="p-5 sm:p-8 flex flex-wrap justify-between items-center gap-3 border-b border-slate-50">
                         <h4 className="text-lg font-bold text-primary">Últimas Vendas</h4>
                         <div className="flex items-center gap-2 text-xs font-bold text-green-700">
                             <span className="relative flex h-2 w-2">
@@ -576,7 +617,59 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
                             Live Feed Ativo
                         </div>
                     </div>
-                    <div className="overflow-x-auto">
+
+                    {/* Visualização em Cards (Mobile) */}
+                    <div className="md:hidden divide-y divide-slate-100">
+                        {ultimas_vendas && ultimas_vendas.length > 0 ? (
+                            ultimas_vendas.map((venda) => {
+                                const qtdLivros = venda.itens_venda?.reduce((sum: number, item: any) => sum + item.amount, 0) || 0;
+                                return (
+                                    <div
+                                        key={venda.id}
+                                        onClick={() => setSelectedVenda(venda)}
+                                        className="p-4 space-y-2.5 bg-white active:bg-slate-50 cursor-pointer"
+                                    >
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className="font-mono text-sm font-bold text-primary">
+                                                #{venda.sell_number}
+                                            </span>
+                                            <span className="font-mono text-sm font-extrabold text-primary">
+                                                {formatCurrency(venda.total_value)}
+                                            </span>
+                                        </div>
+                                        <div className="flex items-center justify-between gap-2 text-xs text-primary/70">
+                                            <div className="flex items-center gap-3">
+                                                <span>
+                                                    {venda.date_hour ? new Date(venda.date_hour).toLocaleTimeString('pt-BR') : '---'}
+                                                </span>
+                                                <span className="font-bold">
+                                                    {qtdLivros} {qtdLivros === 1 ? 'livro' : 'livros'}
+                                                </span>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    setSelectedVenda(venda);
+                                                }}
+                                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-primary/5 text-primary hover:bg-primary/10 transition-all active:scale-95"
+                                            >
+                                                <span className="material-symbols-outlined text-[15px]">visibility</span>
+                                                Detalhes
+                                            </button>
+                                        </div>
+                                    </div>
+                                );
+                            })
+                        ) : (
+                            <div className="px-4 py-12 text-center text-primary/40 text-xs italic">
+                                Nenhuma transação encontrada para esta feira.
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Visualização em Tabela (Tablet / Desktop) */}
+                    <div className="hidden md:block overflow-x-auto">
                         <table className="w-full text-left border-collapse">
                             <thead className="bg-slate-50/50">
                                 <tr>
@@ -639,14 +732,36 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
                     </div>
                 )}
             </div>
-                {/* Gestão de Editoras e Representantes */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 mb-24">
-                    {/* Painel de Cadastro e Importação */}
-                    <div className="lg:col-span-4 bg-white p-8 rounded-2xl shadow-sm border border-primary/5 flex flex-col gap-6 font-manrope">
-                        <div>
-                            <h4 className="text-lg font-bold text-primary">Importar / Cadastrar</h4>
-                            <p className="text-xs text-primary/60 mt-1">Defina as editoras e representantes da feira para parametrizar o catálogo.</p>
-                        </div>
+                </div>
+                )}
+
+                {/* Aba: Editoras */}
+                {activeTab === 'editoras' && (
+                /* Gestão de Editoras e Representantes */
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mb-24">
+                    {/* Painel de Cadastro e Importação (Acordeão fechado por padrão) */}
+                    <div className="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-primary/5 font-manrope overflow-hidden self-start">
+                        <button
+                            type="button"
+                            onClick={() => setImportOpen((open) => !open)}
+                            aria-expanded={importOpen}
+                            className="w-full flex items-center justify-between gap-3 p-5 sm:p-6 text-left focus:outline-none"
+                        >
+                            <div>
+                                <h4 className="text-base sm:text-lg font-bold text-primary">Importar / Cadastrar</h4>
+                                <p className="text-xs text-primary/60 mt-0.5">Defina as editoras e representantes da feira para parametrizar o catálogo.</p>
+                            </div>
+                            <span
+                                className={`material-symbols-outlined text-[22px] text-primary/60 shrink-0 transition-transform duration-200 ${
+                                    importOpen ? 'rotate-180' : ''
+                                }`}
+                            >
+                                expand_more
+                            </span>
+                        </button>
+
+                        {importOpen && (
+                        <div className="border-t border-slate-100 p-5 sm:p-6 flex flex-col gap-6">
 
                         {/* Importação CSV/XLSX */}
                         <div className="border-t border-slate-100 pt-6">
@@ -724,16 +839,18 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
                                 </button>
                             </form>
                         </div>
+                        </div>
+                        )}
                     </div>
 
                     {/* Listagem de Editoras e Representantes */}
-                    <div className="lg:col-span-8 bg-white p-8 rounded-2xl shadow-sm border border-primary/5 flex flex-col gap-4 font-manrope">
+                    <div className="lg:col-span-8 bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-primary/5 flex flex-col gap-4 font-manrope">
                         <div className="flex items-center justify-between flex-wrap gap-4">
                             <div>
                                 <h4 className="text-lg font-bold text-primary">Editoras e Representantes</h4>
                                 <p className="text-xs text-primary/60 mt-1">Lista completa de associações registradas nesta feira.</p>
                             </div>
-                            <div className="relative w-48">
+                            <div className="relative w-full sm:w-48">
                                 <span className="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-primary/30 text-sm">search</span>
                                 <input 
                                     type="text"
@@ -745,8 +862,41 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
                             </div>
                         </div>
 
-                        <div className="border border-slate-100 rounded-xl overflow-hidden mt-2">
-                            <table className="w-full text-left border-collapse text-xs">
+                        {/* Visualização em Cards (Mobile) */}
+                        <div className="md:hidden divide-y divide-slate-100 border border-slate-100 rounded-xl mt-2 overflow-hidden">
+                            {paginatedEditorasReps.length > 0 ? (
+                                paginatedEditorasReps.map((er) => (
+                                    <div key={er.id} className="p-3.5 flex items-start justify-between gap-3 bg-white">
+                                        <div className="min-w-0 space-y-1">
+                                            <div>
+                                                <span className="block text-[9px] font-bold uppercase tracking-widest text-primary/40">Editora</span>
+                                                <span className="text-xs font-bold text-primary break-words">{er.editora}</span>
+                                            </div>
+                                            <div>
+                                                <span className="block text-[9px] font-bold uppercase tracking-widest text-primary/40">Representante</span>
+                                                <span className="text-xs font-semibold text-primary/80 break-words">{er.representante}</span>
+                                            </div>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() => handleDeleteEditoraRep(er.id)}
+                                            className="p-2 hover:bg-red-50 text-red-500 hover:text-red-700 rounded-lg transition-all shrink-0"
+                                            title="Excluir Associação"
+                                        >
+                                            <span className="material-symbols-outlined text-[18px]">delete</span>
+                                        </button>
+                                    </div>
+                                ))
+                            ) : (
+                                <div className="px-4 py-10 text-center text-primary/40 italic text-xs">
+                                    Nenhuma associação cadastrada para esta feira.
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Visualização em Tabela (Tablet / Desktop) */}
+                        <div className="hidden md:block border border-slate-100 rounded-xl overflow-x-auto mt-2">
+                            <table className="w-full min-w-[460px] text-left border-collapse text-xs">
                                 <thead>
                                     <tr className="bg-slate-50/50 border-b border-slate-100 text-primary/50 font-bold uppercase tracking-wider">
                                         <th className="px-5 py-3">Editora</th>
@@ -806,6 +956,7 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
                         )}
                     </div>
                 </div>
+                )}
             </main>
 
             {/* Modal de Detalhes da Venda */}
@@ -820,24 +971,24 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
                     {/* Modal Content */}
                     <div className="bg-white rounded-2xl shadow-2xl border border-primary/5 w-full max-w-4xl overflow-hidden relative z-10 transform scale-100 transition-all max-h-[85vh] flex flex-col font-manrope">
                         {/* Header */}
-                        <div className="px-8 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-                            <div className="flex items-center gap-3">
-                                <span className="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-lg">shopping_bag</span>
-                                <div>
-                                    <h3 className="text-lg font-extrabold text-primary">Detalhes da Venda #{selectedVenda.sell_number}</h3>
-                                    <p className="text-xs text-primary/60 mt-0.5">Caixa: {selectedVenda.box || "N/A"} • {selectedVenda.date_hour ? new Date(selectedVenda.date_hour).toLocaleString("pt-BR") : ""}</p>
+                        <div className="px-4 sm:px-8 py-4 sm:py-5 border-b border-slate-100 flex items-center justify-between gap-3 bg-slate-50/50">
+                            <div className="flex items-center gap-3 min-w-0">
+                                <span className="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-lg shrink-0">shopping_bag</span>
+                                <div className="min-w-0">
+                                    <h3 className="text-base sm:text-lg font-extrabold text-primary truncate">Detalhes da Venda #{selectedVenda.sell_number}</h3>
+                                    <p className="text-xs text-primary/60 mt-0.5 truncate">Caixa: {selectedVenda.box || "N/A"} • {selectedVenda.date_hour ? new Date(selectedVenda.date_hour).toLocaleString("pt-BR") : ""}</p>
                                 </div>
                             </div>
                             <button 
                                 onClick={() => setSelectedVenda(null)}
-                                className="p-1.5 hover:bg-slate-200 rounded-lg text-primary/60 hover:text-primary transition-all active:scale-95 flex items-center justify-center"
+                                className="p-1.5 hover:bg-slate-200 rounded-lg text-primary/60 hover:text-primary transition-all active:scale-95 flex items-center justify-center shrink-0"
                             >
                                 <span className="material-symbols-outlined text-[20px]">close</span>
                             </button>
                         </div>
 
                         {/* Scrollable Body */}
-                        <div className="p-8 overflow-y-auto space-y-8">
+                        <div className="p-4 sm:p-8 overflow-y-auto space-y-6 sm:space-y-8">
                             {/* Resumo */}
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                 <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100 flex flex-col justify-between">
@@ -877,8 +1028,8 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
                                     <span className="material-symbols-outlined text-primary text-[18px]">menu_book</span>
                                     Livros / Produtos ({selectedVenda.itens_venda?.length || 0})
                                 </h4>
-                                <div className="border border-slate-100 rounded-xl overflow-hidden">
-                                    <table className="w-full text-left border-collapse text-xs">
+                                <div className="border border-slate-100 rounded-xl overflow-x-auto">
+                                    <table className="w-full min-w-[520px] text-left border-collapse text-xs">
                                         <thead>
                                             <tr className="bg-slate-50 border-b border-slate-100 text-primary/50 font-bold uppercase tracking-wider">
                                                 <th className="px-5 py-3">Produto</th>
@@ -915,8 +1066,8 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
                                     <span className="material-symbols-outlined text-primary text-[18px]">payments</span>
                                     Transações de Pagamento / Métodos ({selectedVenda.pagamentos?.length || 0})
                                 </h4>
-                                <div className="border border-slate-100 rounded-xl overflow-hidden">
-                                    <table className="w-full text-left border-collapse text-xs">
+                                <div className="border border-slate-100 rounded-xl overflow-x-auto">
+                                    <table className="w-full min-w-[520px] text-left border-collapse text-xs">
                                         <thead>
                                             <tr className="bg-slate-50 border-b border-slate-100 text-primary/50 font-bold uppercase tracking-wider">
                                                 <th className="px-5 py-3">ID Transação</th>
@@ -957,7 +1108,7 @@ export default function Auditoria({ feira, estatisticas, ultimas_vendas, editora
                         </div>
 
                         {/* Footer */}
-                        <div className="px-8 py-4 border-t border-slate-100 bg-slate-50/50 flex justify-end">
+                        <div className="px-4 sm:px-8 py-4 border-t border-slate-100 bg-slate-50/50 flex justify-end">
                             <button
                                 onClick={() => setSelectedVenda(null)}
                                 className="px-5 py-2.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary/95 transition-all active:scale-95 shadow-md shadow-primary/10"

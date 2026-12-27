@@ -220,18 +220,18 @@ export default function Show({ livro, estatisticas_feiras, vendas, feiras, filte
             <Head title={`Detalhes - ${livro.produto}`} />
 
             {/* TopNavBar */}
-            <header className="flex items-center gap-2 w-full px-8 py-4 sticky top-0 z-30 bg-surface/80 backdrop-blur-xl font-manrope font-semibold text-primary border-b border-primary/5">
-                <Link href={route('catalogo.index')} className="hover:text-primary/70 transition-colors">
+            <header className="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full px-4 sm:px-8 py-4 sticky top-16 lg:top-0 z-30 bg-surface/80 backdrop-blur-xl font-manrope font-semibold text-primary border-b border-primary/5">
+                <Link href={route('catalogo.index')} className="hover:text-primary/70 transition-colors text-sm sm:text-base">
                     Catálogo
                 </Link>
                 <span className="material-symbols-outlined text-[16px] text-primary/40">chevron_right</span>
-                <span className="text-on-surface font-extrabold text-xl">Detalhes do Livro</span>
+                <span className="text-on-surface font-extrabold text-base sm:text-xl truncate">Detalhes do Livro</span>
             </header>
 
-            <main className="p-8 flex-1 font-manrope space-y-8">
+            <main className="p-4 sm:p-8 flex-1 font-manrope space-y-6 sm:space-y-8">
                 
                 {/* Cabeçalho do Livro */}
-                <div className="bg-white rounded-2xl border border-primary/5 p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="bg-white rounded-2xl border border-primary/5 p-5 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div className="space-y-2">
                         <div className="flex items-center gap-3">
                             <span className="px-2.5 py-1 bg-primary/10 rounded-lg text-primary text-[10px] font-extrabold uppercase">
@@ -326,7 +326,7 @@ export default function Show({ livro, estatisticas_feiras, vendas, feiras, filte
                     </div>
 
                     {/* Painel de Filtros */}
-                    <div className="bg-white rounded-2xl p-6 shadow-sm border border-primary/5">
+                    <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-primary/5">
                         <form onSubmit={handleSearchFilters} className="space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                                 {/* Método de Pagamento */}
@@ -434,7 +434,7 @@ export default function Show({ livro, estatisticas_feiras, vendas, feiras, filte
                             </div>
 
                             {/* Botões de Ação */}
-                            <div className="flex justify-end items-center gap-3 pt-2">
+                            <div className="flex flex-wrap justify-end items-center gap-3 pt-2">
                                 {(minValue || maxValue || startDate || endDate || saleType || minItems || maxItems || box) && (
                                     <button
                                         type="button"
@@ -531,11 +531,11 @@ export default function Show({ livro, estatisticas_feiras, vendas, feiras, filte
 
                         {/* Paginação de Vendas */}
                         {vendas.links && vendas.links.length > 3 && (
-                            <div className="px-8 py-4 border-t border-slate-100 bg-slate-50/50 flex items-center justify-between text-xs">
+                            <div className="px-4 sm:px-8 py-4 border-t border-slate-100 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
                                 <span className="font-extrabold text-primary/40 uppercase tracking-widest">
                                     Exibindo {vendas.from || 0}-{vendas.to || 0} de {vendas.total} vendas
                                 </span>
-                                <div className="flex items-center gap-1.5">
+                                <div className="flex flex-wrap items-center gap-1.5">
                                     {vendas.links.map((link, idx) => {
                                         if (link.label.includes('Previous')) {
                                             return (
@@ -580,24 +580,24 @@ export default function Show({ livro, estatisticas_feiras, vendas, feiras, filte
                 <div className="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
                     <div className="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl border border-primary/5 animate-in zoom-in-95 duration-200">
                         {/* Header */}
-                        <div className="px-8 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-                            <div className="flex items-center gap-3">
-                                <span className="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-lg">shopping_bag</span>
-                                <div>
-                                    <h3 className="text-lg font-extrabold text-primary">Detalhes da Venda #{selectedVenda.sell_number}</h3>
-                                    <p className="text-xs text-primary/60 mt-0.5">Caixa: {selectedVenda.box || "N/A"} • {selectedVenda.date_hour ? new Date(selectedVenda.date_hour).toLocaleString("pt-BR") : ""}</p>
+                        <div className="px-4 sm:px-8 py-4 sm:py-5 border-b border-slate-100 flex items-center justify-between gap-3 bg-slate-50/50">
+                            <div className="flex items-center gap-3 min-w-0">
+                                <span className="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-lg shrink-0">shopping_bag</span>
+                                <div className="min-w-0">
+                                    <h3 className="text-base sm:text-lg font-extrabold text-primary truncate">Detalhes da Venda #{selectedVenda.sell_number}</h3>
+                                    <p className="text-xs text-primary/60 mt-0.5 truncate">Caixa: {selectedVenda.box || "N/A"} • {selectedVenda.date_hour ? new Date(selectedVenda.date_hour).toLocaleString("pt-BR") : ""}</p>
                                 </div>
                             </div>
                             <button 
                                 onClick={() => setSelectedVenda(null)}
-                                className="p-1.5 hover:bg-slate-200 rounded-lg text-primary/60 hover:text-primary transition-all active:scale-95 flex items-center justify-center"
+                                className="p-1.5 hover:bg-slate-200 rounded-lg text-primary/60 hover:text-primary transition-all active:scale-95 flex items-center justify-center shrink-0"
                             >
                                 <span className="material-symbols-outlined text-[20px]">close</span>
                             </button>
                         </div>
 
                         {/* Scrollable Body */}
-                        <div className="p-8 overflow-y-auto space-y-8">
+                        <div className="p-4 sm:p-8 overflow-y-auto space-y-6 sm:space-y-8">
                             {/* Resumo */}
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                 <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100 flex flex-col justify-between">
@@ -637,8 +637,8 @@ export default function Show({ livro, estatisticas_feiras, vendas, feiras, filte
                                     <span className="material-symbols-outlined text-primary text-[18px]">menu_book</span>
                                     Livros / Produtos ({selectedVenda.itens_venda?.length || 0})
                                 </h4>
-                                <div className="border border-slate-100 rounded-xl overflow-hidden">
-                                    <table className="w-full text-left border-collapse text-xs">
+                                <div className="border border-slate-100 rounded-xl overflow-x-auto">
+                                    <table className="w-full min-w-[520px] text-left border-collapse text-xs">
                                         <thead>
                                             <tr className="bg-slate-50 border-b border-slate-100 text-primary/50 font-bold uppercase tracking-wider">
                                                 <th className="px-5 py-3">Produto</th>
@@ -675,8 +675,8 @@ export default function Show({ livro, estatisticas_feiras, vendas, feiras, filte
                                     <span className="material-symbols-outlined text-primary text-[18px]">payments</span>
                                     Transações de Pagamento / Métodos ({selectedVenda.pagamentos?.length || 0})
                                 </h4>
-                                <div className="border border-slate-100 rounded-xl overflow-hidden">
-                                    <table className="w-full text-left border-collapse text-xs">
+                                <div className="border border-slate-100 rounded-xl overflow-x-auto">
+                                    <table className="w-full min-w-[520px] text-left border-collapse text-xs">
                                         <thead>
                                             <tr className="bg-slate-50 border-b border-slate-100 text-primary/50 font-bold uppercase tracking-wider">
                                                 <th className="px-5 py-3">ID Transação</th>
@@ -717,7 +717,7 @@ export default function Show({ livro, estatisticas_feiras, vendas, feiras, filte
                         </div>
 
                         {/* Footer */}
-                        <div className="px-8 py-4 border-t border-slate-100 flex items-center justify-end bg-slate-50/50">
+                        <div className="px-4 sm:px-8 py-4 border-t border-slate-100 flex items-center justify-end bg-slate-50/50">
                             <button
                                 onClick={() => setSelectedVenda(null)}
                                 className="px-5 py-2.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary/95 transition-all active:scale-95 shadow-md shadow-primary/10"

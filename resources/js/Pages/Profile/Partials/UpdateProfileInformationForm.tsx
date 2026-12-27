@@ -13,6 +13,7 @@ export default function UpdateProfileInformation({
     className?: string;
 }) {
     const user = usePage().props.auth.user as any;
+    const [isOpen, setIsOpen] = useState(false);
     const [confirmEmail, setConfirmEmail] = useState(user.email);
     const [confirmEmailError, setConfirmEmailError] = useState('');
  
@@ -50,15 +51,32 @@ export default function UpdateProfileInformation({
 
     return (
         <section className={className}>
-            <div className="rounded-xl border border-primary/10 bg-white p-8 shadow-[0_20px_40px_-10px_rgba(19,27,46,0.05)]">
-                <div className="mb-8 flex items-center gap-4">
-                    <span className="material-symbols-outlined rounded-lg bg-secondary/12 p-2 text-secondary">
-                        person
+            <div className="rounded-xl border border-primary/10 bg-white shadow-[0_20px_40px_-10px_rgba(19,27,46,0.05)] overflow-hidden">
+                <button
+                    type="button"
+                    onClick={() => setIsOpen((open) => !open)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none"
+                >
+                    <div className="flex items-center gap-3 sm:gap-4">
+                        <span className="material-symbols-outlined rounded-lg bg-secondary/12 p-2 text-secondary">
+                            person
+                        </span>
+                        <h3 className="font-[Manrope] text-lg sm:text-xl font-bold text-primary">
+                            Informações Pessoais
+                        </h3>
+                    </div>
+                    <span
+                        className={`material-symbols-outlined text-[22px] text-primary/60 transition-transform duration-200 ${
+                            isOpen ? 'rotate-180' : ''
+                        }`}
+                    >
+                        expand_more
                     </span>
-                    <h3 className="font-[Manrope] text-xl font-bold text-primary">
-                        Informacoes Pessoais
-                    </h3>
-                </div>
+                </button>
+
+                {isOpen && (
+                <div className="border-t border-primary/10 p-5 sm:p-8">
 
                 <div className="mb-8 flex flex-col gap-6">
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -236,6 +254,8 @@ export default function UpdateProfileInformation({
                         </div>
                     </form>
                 </div>
+                </div>
+                )}
             </div>
         </section>
     );

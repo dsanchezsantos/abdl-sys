@@ -19,7 +19,7 @@ export default function Dashboard({ feiras }: { feiras: any[] }) {
             <Head title="Painel de Controle" />
 
             {/* TopNavBar */}
-            <header className="sticky top-0 z-30 flex w-full items-center justify-between border-b border-primary/10 bg-surface/90 px-8 py-4 backdrop-blur-xl">
+            <header className="sticky top-16 lg:top-0 z-30 flex w-full items-center justify-between border-b border-primary/10 bg-surface/90 px-4 sm:px-8 py-4 backdrop-blur-xl">
                 <div className="flex items-center space-x-4">
                     <h2 className="font-[Manrope] text-xl font-bold text-primary">
                         Gestão de Feiras
@@ -27,10 +27,10 @@ export default function Dashboard({ feiras }: { feiras: any[] }) {
                 </div>
             </header>
 
-            <main className="p-8">
-                <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <main className="p-4 sm:p-8">
+                <div className="mb-6 sm:mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                     <div>
-                        <h2 className="font-[Manrope] text-3xl font-extrabold tracking-tight text-primary">
+                        <h2 className="font-[Manrope] text-2xl sm:text-3xl font-extrabold tracking-tight text-primary">
                             Bem-vindo de volta
                         </h2>
                         <p className="mt-1 text-sm text-primary/65">
@@ -38,6 +38,15 @@ export default function Dashboard({ feiras }: { feiras: any[] }) {
                         </p>
                     </div>
                 </div>
+
+                <button
+                    type="button"
+                    onClick={() => setShowSyncModal(true)}
+                    className="mb-6 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-primary/30 bg-white/80 px-4 py-3 text-sm font-bold text-primary transition hover:border-secondary/60 hover:bg-secondary/5 active:scale-[0.99]"
+                >
+                    <span className="material-symbols-outlined text-[20px]">add</span>
+                    <span>Registrar Nova Feira</span>
+                </button>
 
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
                     {feiras.map((feira: any) => (
@@ -65,7 +74,7 @@ export default function Dashboard({ feiras }: { feiras: any[] }) {
                                 )}
                             </div>
 
-                            <div className="flex items-center justify-between border-t border-primary/10 pt-4 mt-6">
+                            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-primary/10 pt-4 mt-6">
                                 <button
                                     type="button"
                                     onClick={() => setEditingFeira(feira)}
@@ -84,19 +93,6 @@ export default function Dashboard({ feiras }: { feiras: any[] }) {
                             </div>
                         </div>
                     ))}
-
-                    <div
-                        onClick={() => setShowSyncModal(true)}
-                        className="rounded-2xl border border-dashed border-primary/25 bg-white/70 p-6 text-center transition hover:border-secondary/50 hover:bg-secondary/5 cursor-pointer flex flex-col items-center justify-center min-h-[220px]"
-                    >
-                        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/8 text-primary/70">
-                            <span className="material-symbols-outlined text-3xl">add</span>
-                        </div>
-                        <p className="font-[Manrope] font-bold text-primary/80">Registrar Nova Feira</p>
-                        <p className="mt-1 px-8 text-xs text-primary/55">
-                            Inicie a sincronização de dados de um novo evento ID.
-                        </p>
-                    </div>
                 </div>
             </main>
 

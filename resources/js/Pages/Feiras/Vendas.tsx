@@ -161,37 +161,38 @@ export default function Vendas({ feira, vendas, filters, boxes }: Props) {
             <Head title={`Vendas - ${feira.nome}`} />
 
             {/* Header Interno */}
-            <header className="flex justify-between items-center w-full px-8 py-4 sticky top-0 z-30 bg-[#faf8ff]/80 backdrop-blur-xl font-manrope font-semibold text-[#00246a] border-b border-primary/5">
-                <div className="flex items-center gap-4">
+            <header className="flex flex-wrap justify-between items-center gap-3 w-full px-4 sm:px-8 py-4 sticky top-16 lg:top-0 z-30 bg-[#faf8ff]/80 backdrop-blur-xl font-manrope font-semibold text-[#00246a] border-b border-primary/5">
+                <div className="flex items-center gap-3 sm:gap-4 min-w-0">
                     <Link
                         href={route("feiras.auditoria", feira.id)}
-                        className="p-2 hover:bg-slate-100 rounded-lg transition-all active:scale-95 flex items-center justify-center text-primary"
+                        className="p-2 hover:bg-slate-100 rounded-lg transition-all active:scale-95 flex items-center justify-center text-primary shrink-0"
                     >
                         <span className="material-symbols-outlined text-[20px]">arrow_back</span>
                     </Link>
-                    <div>
-                        <span className="text-xs font-bold text-primary/60 uppercase tracking-widest block">Feira: {feira.nome}</span>
-                        <h1 className="text-on-surface font-extrabold text-xl tracking-tight">
+                    <div className="min-w-0">
+                        <span className="text-[11px] sm:text-xs font-bold text-primary/60 uppercase tracking-widest block truncate">Feira: {feira.nome}</span>
+                        <h1 className="text-on-surface font-extrabold text-lg sm:text-xl tracking-tight truncate">
                             Auditoria de Vendas
                         </h1>
                     </div>
                 </div>
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3">
                     <a
                         href={route("feiras.export.vendas", feira.id)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-4 py-2 bg-white border border-primary/20 text-primary rounded-lg font-bold text-sm hover:bg-primary/5 transition-all active:scale-95 shadow-sm"
+                        className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white border border-primary/20 text-primary rounded-lg font-bold text-xs sm:text-sm hover:bg-primary/5 transition-all active:scale-95 shadow-sm whitespace-nowrap"
                     >
                         <span className="material-symbols-outlined text-[18px]">download</span>
-                        Exportar Vendas (.xlsx)
+                        <span className="hidden sm:inline">Exportar Vendas (.xlsx)</span>
+                        <span className="sm:hidden">Exportar</span>
                     </a>
                 </div>
             </header>
 
-            <main className="p-8 min-h-screen">
+            <main className="p-4 sm:p-8 min-h-screen">
                 {/* Painel de Filtros */}
-                <div className="bg-white rounded-2xl p-6 shadow-sm border border-primary/5 mb-8">
+                <div className="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-primary/5 mb-6 sm:mb-8">
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 pb-6 border-b border-slate-100">
                         <div>
                             <h2 className="text-lg font-extrabold text-primary font-manrope">Filtros Avançados</h2>
@@ -304,7 +305,7 @@ export default function Vendas({ feira, vendas, filters, boxes }: Props) {
                         </div>
 
                         {/* Botões de Ação */}
-                        <div className="flex justify-end items-center gap-3 pt-2">
+                        <div className="flex flex-wrap justify-end items-center gap-3 pt-2">
                             {(search || saleType || box || minValue || maxValue || startDate || endDate) && (
                                 <button
                                     type="button"
@@ -408,13 +409,13 @@ export default function Vendas({ feira, vendas, filters, boxes }: Props) {
 
                     {/* Rodapé / Paginação */}
                     {vendas.links && vendas.links.length > 3 && (
-                        <div className="px-8 py-5 bg-slate-50/50 flex items-center justify-between border-t border-slate-100 text-xs font-bold text-primary/60 uppercase tracking-widest">
+                        <div className="px-4 sm:px-8 py-4 sm:py-5 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-slate-100 text-xs font-bold text-primary/60 uppercase tracking-widest">
                             <div className="flex items-center gap-4">
                                 <span>
                                     Exibindo {vendas.from || 0}-{vendas.to || 0} de {vendas.total} vendas
                                 </span>
                             </div>
-                            <div className="flex items-center gap-1.5">
+                            <div className="flex flex-wrap items-center gap-1.5">
                                 {vendas.links.map((link, idx) => {
                                     let label = link.label;
                                     let isIcon = false;
@@ -491,24 +492,24 @@ export default function Vendas({ feira, vendas, filters, boxes }: Props) {
                     {/* Modal Content */}
                     <div className="bg-white rounded-2xl shadow-2xl border border-primary/5 w-full max-w-4xl overflow-hidden relative z-10 transform scale-100 transition-all max-h-[85vh] flex flex-col font-manrope">
                         {/* Header */}
-                        <div className="px-8 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-                            <div className="flex items-center gap-3">
-                                <span className="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-lg">shopping_bag</span>
-                                <div>
-                                    <h3 className="text-lg font-extrabold text-primary">Detalhes da Venda #{selectedVenda.sell_number}</h3>
-                                    <p className="text-xs text-primary/60 mt-0.5">Caixa: {selectedVenda.box || "N/A"} • {selectedVenda.date_hour ? new Date(selectedVenda.date_hour).toLocaleString("pt-BR") : ""}</p>
+                        <div className="px-4 sm:px-8 py-4 sm:py-5 border-b border-slate-100 flex items-center justify-between gap-3 bg-slate-50/50">
+                            <div className="flex items-center gap-3 min-w-0">
+                                <span className="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-lg shrink-0">shopping_bag</span>
+                                <div className="min-w-0">
+                                    <h3 className="text-base sm:text-lg font-extrabold text-primary truncate">Detalhes da Venda #{selectedVenda.sell_number}</h3>
+                                    <p className="text-xs text-primary/60 mt-0.5 truncate">Caixa: {selectedVenda.box || "N/A"} • {selectedVenda.date_hour ? new Date(selectedVenda.date_hour).toLocaleString("pt-BR") : ""}</p>
                                 </div>
                             </div>
                             <button 
                                 onClick={() => setSelectedVenda(null)}
-                                className="p-1.5 hover:bg-slate-200 rounded-lg text-primary/60 hover:text-primary transition-all active:scale-95 flex items-center justify-center"
+                                className="p-1.5 hover:bg-slate-200 rounded-lg text-primary/60 hover:text-primary transition-all active:scale-95 flex items-center justify-center shrink-0"
                             >
                                 <span className="material-symbols-outlined text-[20px]">close</span>
                             </button>
                         </div>
 
                         {/* Scrollable Body */}
-                        <div className="p-8 overflow-y-auto space-y-8">
+                        <div className="p-4 sm:p-8 overflow-y-auto space-y-6 sm:space-y-8">
                             {/* Resumo */}
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                 <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100 flex flex-col justify-between">
@@ -548,8 +549,8 @@ export default function Vendas({ feira, vendas, filters, boxes }: Props) {
                                     <span className="material-symbols-outlined text-primary text-[18px]">menu_book</span>
                                     Livros / Produtos ({selectedVenda.itens_venda?.length || 0})
                                 </h4>
-                                <div className="border border-slate-100 rounded-xl overflow-hidden">
-                                    <table className="w-full text-left border-collapse text-xs">
+                                <div className="border border-slate-100 rounded-xl overflow-x-auto">
+                                    <table className="w-full min-w-[520px] text-left border-collapse text-xs">
                                         <thead>
                                             <tr className="bg-slate-50 border-b border-slate-100 text-primary/50 font-bold uppercase tracking-wider">
                                                 <th className="px-5 py-3">Produto</th>
@@ -586,8 +587,8 @@ export default function Vendas({ feira, vendas, filters, boxes }: Props) {
                                     <span className="material-symbols-outlined text-primary text-[18px]">payments</span>
                                     Transações de Pagamento / Métodos ({selectedVenda.pagamentos?.length || 0})
                                 </h4>
-                                <div className="border border-slate-100 rounded-xl overflow-hidden">
-                                    <table className="w-full text-left border-collapse text-xs">
+                                <div className="border border-slate-100 rounded-xl overflow-x-auto">
+                                    <table className="w-full min-w-[520px] text-left border-collapse text-xs">
                                         <thead>
                                             <tr className="bg-slate-50 border-b border-slate-100 text-primary/50 font-bold uppercase tracking-wider">
                                                 <th className="px-5 py-3">ID Transação</th>
@@ -628,7 +629,7 @@ export default function Vendas({ feira, vendas, filters, boxes }: Props) {
                         </div>
 
                         {/* Footer */}
-                        <div className="px-8 py-4 border-t border-slate-100 bg-slate-50/50 flex justify-end">
+                        <div className="px-4 sm:px-8 py-4 border-t border-slate-100 bg-slate-50/50 flex justify-end">
                             <button
                                 onClick={() => setSelectedVenda(null)}
                                 className="px-5 py-2.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary/95 transition-all active:scale-95 shadow-md shadow-primary/10"

@@ -1,4 +1,5 @@
 import InputError from '@/Components/InputError';
+import PwaInstallPrompt from '@/Components/PwaInstallPrompt';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { FormEventHandler } from 'react';
 
@@ -36,6 +37,8 @@ export default function Login({
                     rel="stylesheet"
                 />
             </Head>
+
+            <PwaInstallPrompt />
 
             <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(8,122,178,0.12),_transparent_30%),radial-gradient(circle_at_bottom_right,_rgba(31,26,23,0.08),_transparent_28%),linear-gradient(180deg,#f7f7f5_0%,#f2f1ee_100%)] px-6 py-8 text-primary sm:px-8">
                 <main className="mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-[460px] items-center justify-center">

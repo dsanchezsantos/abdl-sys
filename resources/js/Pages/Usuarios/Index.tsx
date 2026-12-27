@@ -1,5 +1,4 @@
 import AppLayout from '@/Layouts/AppLayout';
-import AppSidebar from '@/Components/AppSidebar';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { useState, useEffect } from 'react';
 
@@ -84,21 +83,18 @@ export default function Index({ users, convites }: Props) {
     };
 
     return (
-        <AppLayout>
+        <AppLayout activeItem="usuarios">
             <Head title="Gerenciamento de Usuários" />
 
             <div className="flex bg-surface min-h-screen">
-                <AppSidebar activeItem="usuarios" />
-
                 <main className="flex-1 min-w-0 transition-all duration-300">
-                    <header className="flex justify-between items-center px-8 py-6 sticky top-0 z-30 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/10">
+                    <header className="flex justify-between items-center px-4 sm:px-8 py-4 sm:py-6 sticky top-16 lg:top-0 z-30 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/10">
                         <div>
                             <h1 className="text-on-surface font-extrabold text-xl font-headline uppercase tracking-tight">Gestão de Acessos</h1>
-                            <p className="text-on-surface-variant text-xs font-semibold mt-0.5">Gerencie os usuários do sistema e crie novos convites de acesso.</p>
                         </div>
                     </header>
 
-                    <div className="p-8 max-w-7xl mx-auto grid grid-cols-12 gap-8">
+                    <div className="p-4 sm:p-8 max-w-7xl mx-auto grid grid-cols-12 gap-6 sm:gap-8">
                         {/* Coluna Esquerda: Convite */}
                         <section className="col-span-12 lg:col-span-4 flex flex-col gap-6">
                             <div className="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/10 shadow-[0_20px_40px_-10px_rgba(19,27,46,0.05)] flex flex-col gap-6">
@@ -170,12 +166,62 @@ export default function Index({ users, convites }: Props) {
                         <section className="col-span-12 lg:col-span-8 flex flex-col gap-8">
                             {/* Card 1: Usuários Ativos */}
                             <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant/10 overflow-hidden flex flex-col shadow-[0_20px_40px_-10px_rgba(19,27,46,0.05)]">
-                                <div className="p-6 border-b border-outline-variant/10 flex justify-between items-center">
+                                <div className="p-4 sm:p-6 border-b border-outline-variant/10 flex flex-wrap justify-between items-center gap-2">
                                     <h3 className="text-lg font-bold text-on-surface font-headline">Usuários Ativos</h3>
                                     <span className="bg-surface-container-highest text-primary text-xs font-bold px-2 py-0.5 rounded-full">{users.total} Cadastrados</span>
                                 </div>
 
-                                <div className="overflow-x-auto">
+                                {/* Visualização em Cards (Mobile) */}
+                                <div className="md:hidden divide-y divide-outline-variant/10">
+                                    {users.data.map(user => (
+                                        <div key={user.id} className="p-4 space-y-2.5 bg-white">
+                                            <div className="flex items-start justify-between gap-2">
+                                                <div className="min-w-0">
+                                                    <p className="font-bold text-sm text-on-surface font-body break-words">{user.name}</p>
+                                                    <p className="text-[10px] text-primary/60 font-bold uppercase tracking-tight">
+                                                        {user.apelido || '---'}
+                                                    </p>
+                                                </div>
+                                                <div className="shrink-0">
+                                                    {user.id !== currentUserId ? (
+                                                        <Link
+                                                            href={route('usuarios.destroy', { user: user.id })}
+                                                            method="delete"
+                                                            as="button"
+                                                            className="text-error hover:bg-error-container/20 p-2 rounded-lg transition-colors inline-flex items-center justify-center"
+                                                            title="Remover Usuário"
+                                                            onClick={(e) => {
+                                                                if (!confirm(`Tem certeza que deseja remover o acesso do usuário ${user.name}?`)) {
+                                                                    e.preventDefault();
+                                                                }
+                                                            }}
+                                                        >
+                                                            <span className="material-symbols-outlined text-[18px]">delete</span>
+                                                        </Link>
+                                                    ) : (
+                                                        <span className="text-outline-variant text-xs font-semibold px-2 py-1 select-none">Você</span>
+                                                    )}
+                                                </div>
+                                            </div>
+                                            <div className="grid grid-cols-1 gap-1.5 text-xs">
+                                                <div className="min-w-0">
+                                                    <span className="block text-[9px] font-bold uppercase tracking-widest text-primary/40">E-mail</span>
+                                                    <span className="text-on-surface-variant font-body break-all">{user.email}</span>
+                                                </div>
+                                                <div>
+                                                    <span className="block text-[9px] font-bold uppercase tracking-widest text-primary/40">CPF</span>
+                                                    <span className="text-on-surface-variant font-body font-mono">{formatCPF(user.cpf)}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                    {users.data.length === 0 && (
+                                        <div className="text-center p-8 text-outline text-xs">Nenhum usuário cadastrado.</div>
+                                    )}
+                                </div>
+
+                                {/* Visualização em Tabela (Tablet / Desktop) */}
+                                <div className="hidden md:block overflow-x-auto">
                                     <table className="w-full text-left border-collapse">
                                         <thead>
                                             <tr className="bg-surface-container-low/50 border-b border-outline-variant/10">
@@ -233,9 +279,9 @@ export default function Index({ users, convites }: Props) {
 
                                 {/* Paginação Usuários Ativos */}
                                 {users.links && users.links.length > 3 && (
-                                    <div className="px-6 py-4 border-t border-outline-variant/10 bg-surface-container-low/30 flex items-center justify-between text-[10px] font-bold text-primary/60 uppercase tracking-wider">
+                                    <div className="px-4 sm:px-6 py-4 border-t border-outline-variant/10 bg-surface-container-low/30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[10px] font-bold text-primary/60 uppercase tracking-wider">
                                         <span>Exibindo {users.from || 0}-{users.to || 0} de {users.total}</span>
-                                        <div className="flex items-center gap-1">
+                                        <div className="flex flex-wrap items-center gap-1">
                                             {users.links.map((link, idx) => (
                                                 <Link
                                                     key={idx}
@@ -251,12 +297,56 @@ export default function Index({ users, convites }: Props) {
 
                             {/* Card 2: Histórico de Convites */}
                             <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant/10 overflow-hidden flex flex-col shadow-[0_20px_40px_-10px_rgba(19,27,46,0.05)]">
-                                <div className="p-6 border-b border-outline-variant/10 flex justify-between items-center">
+                                <div className="p-4 sm:p-6 border-b border-outline-variant/10 flex flex-wrap justify-between items-center gap-2">
                                     <h3 className="text-lg font-bold text-on-surface font-headline">Histórico de Convites</h3>
                                     <span className="bg-surface-container-highest text-primary text-xs font-bold px-2 py-0.5 rounded-full">{convites.total} Gerados</span>
                                 </div>
 
-                                <div className="overflow-x-auto">
+                                {/* Visualização em Cards (Mobile) */}
+                                <div className="md:hidden divide-y divide-outline-variant/10">
+                                    {convites.data.map(convite => (
+                                        <div key={convite.id} className="p-4 space-y-2.5 bg-white">
+                                            <div className="flex items-start justify-between gap-2">
+                                                <p className="text-xs font-semibold text-on-surface font-body break-all min-w-0">
+                                                    {convite.email}
+                                                </p>
+                                                <div className="shrink-0">
+                                                    {convite.status === 'usado' ? (
+                                                        <span className="bg-green-100 text-green-700 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full whitespace-nowrap">Utilizado</span>
+                                                    ) : convite.status === 'expirado' ? (
+                                                        <span className="bg-surface-container-highest text-outline text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full whitespace-nowrap">Expirado</span>
+                                                    ) : (
+                                                        <span className="bg-amber-100 text-amber-700 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full whitespace-nowrap">Ativo</span>
+                                                    )}
+                                                </div>
+                                            </div>
+                                            <div className="flex items-center justify-between gap-2">
+                                                <div>
+                                                    <span className="block text-[9px] font-bold uppercase tracking-widest text-primary/40">Data Limite</span>
+                                                    <span className="text-xs text-on-surface-variant font-body">{formatDate(convite.expires_at)}</span>
+                                                </div>
+                                                {convite.status === 'ativo' && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleCopy(convite.link, `card-${convite.id}`)}
+                                                        className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all inline-flex items-center gap-1 shrink-0 ${copiedToken === `card-${convite.id}` ? 'bg-emerald-500 text-white' : 'bg-surface-container-low text-primary hover:bg-surface-container-high'}`}
+                                                    >
+                                                        <span className="material-symbols-outlined text-[15px]">
+                                                            {copiedToken === `card-${convite.id}` ? 'done' : 'link'}
+                                                        </span>
+                                                        {copiedToken === `card-${convite.id}` ? 'Copiado' : 'Copiar link'}
+                                                    </button>
+                                                )}
+                                            </div>
+                                        </div>
+                                    ))}
+                                    {convites.data.length === 0 && (
+                                        <div className="text-center p-8 text-outline text-xs">Nenhum convite gerado.</div>
+                                    )}
+                                </div>
+
+                                {/* Visualização em Tabela (Tablet / Desktop) */}
+                                <div className="hidden md:block overflow-x-auto">
                                     <table className="w-full text-left border-collapse">
                                         <thead>
                                             <tr className="bg-surface-container-low/50 border-b border-outline-variant/10">
@@ -312,9 +402,9 @@ export default function Index({ users, convites }: Props) {
 
                                 {/* Paginação Histórico de Convites */}
                                 {convites.links && convites.links.length > 3 && (
-                                    <div className="px-6 py-4 border-t border-outline-variant/10 bg-surface-container-low/30 flex items-center justify-between text-[10px] font-bold text-primary/60 uppercase tracking-wider">
+                                    <div className="px-4 sm:px-6 py-4 border-t border-outline-variant/10 bg-surface-container-low/30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[10px] font-bold text-primary/60 uppercase tracking-wider">
                                         <span>Exibindo {convites.from || 0}-{convites.to || 0} de {convites.total}</span>
-                                        <div className="flex items-center gap-1">
+                                        <div className="flex flex-wrap items-center gap-1">
                                             {convites.links.map((link, idx) => (
                                                 <Link
                                                     key={idx}

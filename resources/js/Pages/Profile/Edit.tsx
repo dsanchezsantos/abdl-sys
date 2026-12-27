@@ -32,8 +32,8 @@ export default function Edit({
                     activeItem="perfil"
                 />
 
-                <div className="ml-64">
-                    <header className="sticky top-0 z-30 flex items-center justify-between bg-base/90 px-8 py-4 backdrop-blur-xl">
+                <div className="pt-16 lg:pt-0 lg:ml-64">
+                    <header className="sticky top-16 lg:top-0 z-30 flex items-center justify-between bg-base/90 px-4 sm:px-8 py-4 backdrop-blur-xl">
                         <h1 className="font-[Manrope] text-xl font-extrabold text-primary">
                             Perfil do Utilizador
                         </h1>
@@ -49,18 +49,9 @@ export default function Edit({
                         </div>
                     </header>
 
-                    <main className="min-h-screen p-8">
+                    <main className="min-h-screen p-4 sm:p-8">
                         <div className="mx-auto max-w-6xl">
-                            <div className="mb-10">
-                                <h2 className="font-[Manrope] text-3xl font-extrabold tracking-tight text-primary">
-                                    Perfil do Utilizador
-                                </h2>
-                                <p className="mt-2 text-lg text-primary/65">
-                                    Gerencie suas informacoes de acesso e seguranca.
-                                </p>
-                            </div>
-
-                            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+                            <div className="grid grid-cols-1 items-start gap-6 sm:gap-8 lg:grid-cols-12">
                                 <section className="space-y-6 lg:col-span-7">
                                     <UpdateProfileInformationForm
                                         mustVerifyEmail={mustVerifyEmail}
@@ -73,7 +64,7 @@ export default function Edit({
 
                                     <div className="relative overflow-hidden rounded-xl bg-primary p-6 text-white">
                                         <div className="relative z-10">
-                                            <h4 className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em] text-secondary/80">
+                                            <h4 className="mb-4 text-[10px] font-bold uppercase tracking-[0.2em]">
                                                 Acesso a Conta
                                             </h4>
                                             <div className="space-y-4">

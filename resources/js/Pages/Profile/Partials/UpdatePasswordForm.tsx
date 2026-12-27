@@ -1,13 +1,14 @@
 import InputError from '@/Components/InputError';
 import { Transition } from '@headlessui/react';
 import { useForm } from '@inertiajs/react';
-import { FormEventHandler, useRef } from 'react';
+import { FormEventHandler, useRef, useState } from 'react';
 
 export default function UpdatePasswordForm({
     className = '',
 }: {
     className?: string;
 }) {
+    const [isOpen, setIsOpen] = useState(false);
     const passwordInput = useRef<HTMLInputElement>(null);
     const currentPasswordInput = useRef<HTMLInputElement>(null);
 
@@ -47,15 +48,32 @@ export default function UpdatePasswordForm({
 
     return (
         <section className={className}>
-            <div className="rounded-xl border border-primary/10 bg-white p-8 shadow-[0_20px_40px_-10px_rgba(19,27,46,0.05)]">
-                <div className="mb-8 flex items-center gap-4">
-                    <span className="material-symbols-outlined rounded-lg bg-red-100 p-2 text-red-700">
-                        lock
+            <div className="rounded-xl border border-primary/10 bg-white shadow-[0_20px_40px_-10px_rgba(19,27,46,0.05)] overflow-hidden">
+                <button
+                    type="button"
+                    onClick={() => setIsOpen((open) => !open)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-4 p-5 sm:p-6 text-left focus:outline-none"
+                >
+                    <div className="flex items-center gap-3 sm:gap-4">
+                        <span className="material-symbols-outlined rounded-lg bg-red-100 p-2 text-red-700">
+                            lock
+                        </span>
+                        <h3 className="font-[Manrope] text-lg sm:text-xl font-bold text-primary">
+                            Segurança
+                        </h3>
+                    </div>
+                    <span
+                        className={`material-symbols-outlined text-[22px] text-primary/60 transition-transform duration-200 ${
+                            isOpen ? 'rotate-180' : ''
+                        }`}
+                    >
+                        expand_more
                     </span>
-                    <h3 className="font-[Manrope] text-xl font-bold text-primary">
-                        Seguranca
-                    </h3>
-                </div>
+                </button>
+
+                {isOpen && (
+                <div className="border-t border-primary/10 p-5 sm:p-8">
 
                 <form onSubmit={updatePassword} className="space-y-5">
                     <div>
@@ -148,6 +166,8 @@ export default function UpdatePasswordForm({
                         </Transition>
                     </div>
                 </form>
+                </div>
+                )}
             </div>
         </section>
     );
