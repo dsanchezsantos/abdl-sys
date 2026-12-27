@@ -4,7 +4,7 @@
     "short_name": "ABDL",
     "description": "Sistema de auditoria e análise financeira de feiras ABDL.",
     "lang": "pt-BR",
-    "start_url": "/login",
+    "start_url": "/",
     "scope": "/",
     "display": "standalone",
     "orientation": "portrait",
