@@ -1,4 +1,5 @@
 import AppLayout from '@/Layouts/AppLayout';
+import PdfViewerModal from '@/Components/PdfViewerModal';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 
@@ -48,53 +49,6 @@ export default function Index({ relatorios, feiras, filters }: Props) {
     const [filterFeiraId, setFilterFeiraId] = useState(filters?.feira_id || '');
     const [requestOpen, setRequestOpen] = useState(false);
     const [previewRel, setPreviewRel] = useState<Relatorio | null>(null);
-    const [isSharing, setIsSharing] = useState(false);
-
-    useEffect(() => {
-        if (!previewRel) return;
-
-        const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') {
-                setPreviewRel(null);
-            }
-        };
-
-        const previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        window.addEventListener('keydown', handleKeyDown);
-
-        return () => {
-            document.body.style.overflow = previousOverflow;
-            window.removeEventListener('keydown', handleKeyDown);
-        };
-    }, [previewRel]);
-
-    const handleSharePdf = async (rel: Relatorio) => {
-        if (!rel.download_url || !navigator.share) return;
-        setIsSharing(true);
-        try {
-            const response = await fetch(rel.download_url);
-            const blob = await response.blob();
-            const safeName = `${rel.nome.replace(/[^a-zA-Z0-9_-]+/g, '_')}.pdf`;
-            const file = new File([blob], safeName, { type: 'application/pdf' });
-
-            if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                await navigator.share({
-                    title: rel.nome,
-                    files: [file],
-                });
-            } else {
-                await navigator.share({
-                    title: rel.nome,
-                    url: rel.download_url,
-                });
-            }
-        } catch {
-            // Usuário cancelou ou navegador não suportou o compartilhamento do arquivo
-        } finally {
-            setIsSharing(false);
-        }
-    };
 
     const { data, setData, post, processing } = useForm({
         id_feira: feiras.length > 0 ? feiras[0].id : '',
@@ -454,86 +408,15 @@ export default function Index({ relatorios, feiras, filters }: Props) {
                 </div>
             </main>
 
-            {/* Modal de Visualização de PDF dentro do app (ideal para PWA) */}
-            {previewRel && (
-                <div
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label={`Visualização de ${previewRel.nome}`}
-                    className="fixed inset-0 z-[70] flex flex-col bg-slate-950/90 backdrop-blur-sm sm:p-4"
-                >
-                    <div className="flex h-full w-full flex-col overflow-hidden bg-white shadow-2xl sm:mx-auto sm:max-w-5xl sm:rounded-2xl pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
-                        {/* Header fixo */}
-                        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 bg-[#283044] px-3 py-2.5 sm:px-5 sm:py-3 text-white font-manrope">
-                            <button
-                                type="button"
-                                onClick={() => setPreviewRel(null)}
-                                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white/10 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-white/20 active:scale-95"
-                            >
-                                <span className="material-symbols-outlined text-[18px]">arrow_back</span>
-                                <span>Voltar</span>
-                            </button>
-
-                            <div className="min-w-0 flex-1 text-center px-2">
-                                <p className="truncate text-xs sm:text-sm font-bold">{previewRel.nome}</p>
-                                <p className="truncate text-[10px] text-slate-300">{previewRel.id_label || previewRel.feira_nome}</p>
-                            </div>
-
-                            <div className="flex shrink-0 items-center gap-1.5">
-                                {typeof navigator !== 'undefined' && typeof navigator.share === 'function' && (
-                                    <button
-                                        type="button"
-                                        onClick={() => handleSharePdf(previewRel)}
-                                        disabled={isSharing}
-                                        className="inline-flex items-center justify-center rounded-lg bg-white/10 p-1.5 text-white transition hover:bg-white/20 active:scale-95 disabled:opacity-50"
-                                        title="Compartilhar PDF"
-                                    >
-                                        <span className="material-symbols-outlined text-[18px]">share</span>
-                                    </button>
-                                )}
-
-                                {previewRel.download_url && (
-                                    <a
-                                        href={previewRel.download_url}
-                                        download
-                                        className="inline-flex items-center gap-1 rounded-lg bg-blue-500 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-blue-600 active:scale-95"
-                                        title="Baixar PDF"
-                                    >
-                                        <span className="material-symbols-outlined text-[18px]">download</span>
-                                        <span className="hidden sm:inline">Baixar</span>
-                                    </a>
-                                )}
-                            </div>
-                        </div>
-
-                        {/* Área de visualização do PDF */}
-                        <div className="relative flex-1 bg-slate-100">
-                            {previewRel.preview_url ? (
-                                <iframe
-                                    src={previewRel.preview_url}
-                                    title={previewRel.nome}
-                                    className="h-full w-full border-0"
-                                />
-                            ) : (
-                                <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-slate-600">
-                                    <span className="material-symbols-outlined text-4xl text-slate-400">picture_as_pdf</span>
-                                    <p className="text-sm font-semibold">Pré-visualização indisponível neste momento.</p>
-                                    {previewRel.download_url && (
-                                        <a
-                                            href={previewRel.download_url}
-                                            download
-                                            className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-white shadow"
-                                        >
-                                            <span className="material-symbols-outlined text-[18px]">download</span>
-                                            Baixar PDF
-                                        </a>
-                                    )}
-                                </div>
-                            )}
-                        </div>
-                    </div>
-                </div>
-            )}
+            {/* Modal de Visualização de PDF em Canvas (compatível com PWA Android e iOS) */}
+            <PdfViewerModal
+                open={Boolean(previewRel)}
+                title={previewRel?.nome || ''}
+                subtitle={previewRel?.id_label || previewRel?.feira_nome}
+                previewUrl={previewRel?.preview_url}
+                downloadUrl={previewRel?.download_url}
+                onClose={() => setPreviewRel(null)}
+            />
         </AppLayout>
     );
 }
