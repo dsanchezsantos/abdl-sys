@@ -3,18 +3,21 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+        <title inertia>ABDL</title>
+
+        <!-- PWA & Favicons -->
+        <link rel="manifest" href="/manifest.json?v=4">
         <meta name="theme-color" content="#283044">
         <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-capable" content="yes">
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="apple-mobile-web-app-status-bar-style" content="default">
         <meta name="apple-mobile-web-app-title" content="ABDL">
-
-        <link rel="manifest" href="/manifest.json?v=3">
-        <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=3">
-        <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192x192.png?v=3">
-        <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512x512.png?v=3">
-
-        <title inertia>ABDL</title>
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
+        <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=4">
+        <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=4">
+        <link rel="icon" href="/favicon.ico?v=4">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
