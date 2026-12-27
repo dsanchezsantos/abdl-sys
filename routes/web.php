@@ -59,6 +59,7 @@ Route::middleware(["auth", "verified"])->group(function () {
     Route::get("/relatorios", [RelatoriosController::class, "index"])->name("relatorios.index");
     Route::post("/relatorios", [RelatoriosController::class, "store"])->name("relatorios.store");
     Route::get("/relatorios/{relatorio}/download", [RelatoriosController::class, "download"])->name("relatorios.download");
+    Route::get("/relatorios/{relatorio}/visualizar", [RelatoriosController::class, "preview"])->name("relatorios.preview");
  
     Route::get("/feiras/{feira}/export/livros", [\App\Http\Controllers\ExportController::class, "exportLivros"])->name("feiras.export.livros");
     Route::get("/feiras/{feira}/export/cartoes", [\App\Http\Controllers\ExportController::class, "exportCartoes"])->name("feiras.export.cartoes");

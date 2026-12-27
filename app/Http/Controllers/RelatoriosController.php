@@ -33,6 +33,13 @@ class RelatoriosController extends Controller
                     'tipo' => $rel->tipo,
                     'feira_nome' => $rel->feira->nome ?? 'N/A',
                     'download_url' => $rel->urlDownloadSegura(),
+                    'preview_url' => $rel->caminho_arquivo
+                        ? \Illuminate\Support\Facades\URL::temporarySignedRoute(
+                            'relatorios.preview',
+                            now()->addHours(2),
+                            ['relatorio' => $rel->id]
+                        )
+                        : null,
                 ];
             })
             ->withQueryString();
@@ -76,5 +83,27 @@ class RelatoriosController extends Controller
         }
 
         return \Illuminate\Support\Facades\Storage::disk('public')->download($relatorio->caminho_arquivo);
+    }
+
+    public function preview(Request $request, Relatorio $relatorio)
+    {
+        if (!$request->hasValidSignature()) {
+            abort(403, 'Link de visualização expirado ou inválido.');
+        }
+
+        if (!$relatorio->caminho_arquivo || !\Illuminate\Support\Facades\Storage::disk('public')->exists($relatorio->caminho_arquivo)) {
+            abort(404, 'Arquivo não encontrado.');
+        }
+
+        $filename = basename($relatorio->caminho_arquivo);
+
+        return \Illuminate\Support\Facades\Storage::disk('public')->response(
+            $relatorio->caminho_arquivo,
+            $filename,
+            [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="' . $filename . '"',
+            ]
+        );
     }
 }
