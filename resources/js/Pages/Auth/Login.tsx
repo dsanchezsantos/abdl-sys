@@ -26,7 +26,7 @@ export default function Login({
 
     return (
         <>
-            <Head title="Entrar">
+            <Head title="ABDL">
                 <link
                     rel="preconnect"
                     href="https://fonts.googleapis.com"

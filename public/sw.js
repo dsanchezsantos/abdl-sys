@@ -1,6 +1,6 @@
-const CACHE_NAME = 'abdl-pwa-v1';
+const CACHE_NAME = 'abdl-pwa-v2';
 const STATIC_ASSETS = [
-    '/manifest.webmanifest',
+    '/manifest.json',
     '/abdl_logo.png',
     '/icons/apple-touch-icon.png',
     '/icons/icon-192x192.png',
@@ -53,6 +53,7 @@ self.addEventListener('fetch', (event) => {
         url.pathname.startsWith('/icons/') ||
         url.pathname.startsWith('/build/assets/') ||
         url.pathname === '/abdl_logo.png' ||
+        url.pathname === '/manifest.json' ||
         url.pathname === '/manifest.webmanifest';
 
     if (isStaticAsset) {
