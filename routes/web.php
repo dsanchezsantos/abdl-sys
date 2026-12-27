@@ -10,6 +10,20 @@ use App\Http\Controllers\ConviteController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
  
+Route::get("/apple-touch-icon.png", function () {
+    return response()->file(public_path("apple-touch-icon.png"), [
+        "Content-Type" => "image/png",
+        "Cache-Control" => "public, max-age=86400",
+    ]);
+});
+
+Route::get("/apple-touch-icon-precomposed.png", function () {
+    return response()->file(public_path("apple-touch-icon.png"), [
+        "Content-Type" => "image/png",
+        "Cache-Control" => "public, max-age=86400",
+    ]);
+});
+
 Route::get("/", function () {
     if (auth()->check()) {
         return redirect()->route("dashboard");
