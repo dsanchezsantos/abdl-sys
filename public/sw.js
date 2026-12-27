@@ -1,7 +1,8 @@
-const CACHE_NAME = 'abdl-pwa-v2';
+const CACHE_NAME = 'abdl-pwa-v3';
 const STATIC_ASSETS = [
-    '/manifest.json',
+    '/manifest.json?v=3',
     '/abdl_logo.png',
+    '/apple-touch-icon.png',
     '/icons/apple-touch-icon.png',
     '/icons/icon-192x192.png',
     '/icons/icon-512x512.png',

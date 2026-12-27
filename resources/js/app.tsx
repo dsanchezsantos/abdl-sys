@@ -10,7 +10,7 @@ const appName = import.meta.env.VITE_APP_NAME || 'ABDL';
 
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {
+        navigator.serviceWorker.register('/sw.js?v=3').catch(() => {
             // Falha silenciosa em ambientes sem suporte/HTTPS
         });
     });

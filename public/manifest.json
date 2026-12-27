@@ -1,9 +1,10 @@
 {
+    "id": "/",
     "name": "ABDL",
     "short_name": "ABDL",
     "description": "Sistema de auditoria e análise financeira de feiras ABDL.",
     "lang": "pt-BR",
-    "start_url": "/",
+    "start_url": "/login",
     "scope": "/",
     "display": "standalone",
     "orientation": "portrait",
@@ -11,19 +12,19 @@
     "background_color": "#ffffff",
     "icons": [
         {
-            "src": "/icons/icon-192x192.png",
+            "src": "/icons/icon-192x192.png?v=3",
             "sizes": "192x192",
             "type": "image/png",
             "purpose": "any"
         },
         {
-            "src": "/icons/icon-512x512.png",
+            "src": "/icons/icon-512x512.png?v=3",
             "sizes": "512x512",
             "type": "image/png",
             "purpose": "any"
         },
         {
-            "src": "/icons/icon-maskable-512x512.png",
+            "src": "/icons/icon-maskable-512x512.png?v=3",
             "sizes": "512x512",
             "type": "image/png",
             "purpose": "maskable"
