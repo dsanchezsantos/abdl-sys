@@ -706,15 +706,15 @@ export default function Show({ livro, estatisticas_feiras, vendas, feiras, filte
 
             {/* Modal de Detalhes da Venda */}
             {selectedVenda && (
-                <div className="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
-                    <div className="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl border border-primary/5 animate-in zoom-in-95 duration-200">
+                <div className="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
+                    <div className="bg-white rounded-2xl w-full max-w-4xl max-h-[92dvh] flex flex-col overflow-hidden shadow-2xl border border-primary/5 animate-in zoom-in-95 duration-200 font-manrope">
                         {/* Header */}
-                        <div className="px-4 sm:px-8 py-4 sm:py-5 border-b border-slate-100 flex items-center justify-between gap-3 bg-slate-50/50">
-                            <div className="flex items-center gap-3 min-w-0">
-                                <span className="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-lg shrink-0">shopping_bag</span>
+                        <div className="shrink-0 px-4 sm:px-8 py-3.5 sm:py-5 border-b border-slate-100 flex items-center justify-between gap-3 bg-slate-50/50">
+                            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                                <span className="material-symbols-outlined text-primary p-1.5 sm:p-2 bg-primary/10 rounded-lg text-[20px] sm:text-[24px] shrink-0">shopping_bag</span>
                                 <div className="min-w-0">
-                                    <h3 className="text-base sm:text-lg font-extrabold text-primary truncate">Detalhes da Venda #{selectedVenda.sell_number}</h3>
-                                    <p className="text-xs text-primary/60 mt-0.5 truncate">Caixa: {selectedVenda.box || "N/A"} • {selectedVenda.date_hour ? new Date(selectedVenda.date_hour).toLocaleString("pt-BR") : ""}</p>
+                                    <h3 className="text-sm sm:text-lg font-extrabold text-primary truncate">Detalhes da Venda #{selectedVenda.sell_number}</h3>
+                                    <p className="text-[11px] sm:text-xs text-primary/60 mt-0.5 truncate">Caixa: {selectedVenda.box || "N/A"} • {selectedVenda.date_hour ? new Date(selectedVenda.date_hour).toLocaleString("pt-BR") : ""}</p>
                                 </div>
                             </div>
                             <button 
@@ -726,35 +726,35 @@ export default function Show({ livro, estatisticas_feiras, vendas, feiras, filte
                         </div>
 
                         {/* Scrollable Body */}
-                        <div className="p-4 sm:p-8 overflow-y-auto space-y-6 sm:space-y-8">
+                        <div className="p-4 sm:p-8 overflow-y-auto space-y-5 sm:space-y-8">
                             {/* Resumo */}
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100 flex flex-col justify-between">
-                                    <span className="text-[10px] font-bold text-primary/40 uppercase tracking-widest block mb-1">Valor Total</span>
-                                    <span className="text-xl font-extrabold text-primary">{formatCurrency(selectedVenda.total_value)}</span>
+                            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
+                                <div className="col-span-2 md:col-span-1 bg-slate-50/50 p-3 sm:p-4 rounded-xl border border-slate-100 flex flex-col justify-between">
+                                    <span className="text-[9px] sm:text-[10px] font-bold text-primary/40 uppercase tracking-widest block mb-1">Valor Total</span>
+                                    <span className="text-lg sm:text-xl font-extrabold text-primary">{formatCurrency(selectedVenda.total_value)}</span>
                                 </div>
-                                <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100 flex flex-col justify-between">
-                                    <span className="text-[10px] font-bold text-primary/40 uppercase tracking-widest block mb-1">Método de Venda</span>
+                                <div className="bg-slate-50/50 p-3 sm:p-4 rounded-xl border border-slate-100 flex flex-col justify-between gap-1">
+                                    <span className="text-[9px] sm:text-[10px] font-bold text-primary/40 uppercase tracking-widest block">Método de Venda</span>
                                     <div>
                                         {selectedVenda.sale_type === 1 ? (
-                                            <span className="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold bg-purple-50 text-purple-700 border border-purple-200 whitespace-nowrap">
+                                            <span className="inline-block px-2 sm:px-3 py-1 rounded-full text-[9px] sm:text-[10px] font-extrabold bg-purple-50 text-purple-700 border border-purple-200 whitespace-nowrap">
                                                 Múltiplos Pagamentos
                                             </span>
                                         ) : selectedVenda.sale_type === -1 ? (
-                                            <span className="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap">
+                                            <span className="inline-block px-2 sm:px-3 py-1 rounded-full text-[9px] sm:text-[10px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap">
                                                 Pagamento Único
                                             </span>
                                         ) : (
-                                            <span className="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold bg-slate-50 text-slate-600 border border-slate-200 whitespace-nowrap">
+                                            <span className="inline-block px-2 sm:px-3 py-1 rounded-full text-[9px] sm:text-[10px] font-extrabold bg-slate-50 text-slate-600 border border-slate-200 whitespace-nowrap">
                                                 Não Informado
                                             </span>
                                         )}
                                     </div>
                                 </div>
-                                <div className="bg-slate-50/50 p-4 rounded-xl border border-slate-100 flex flex-col justify-between">
-                                    <span className="text-[10px] font-bold text-primary/40 uppercase tracking-widest block mb-1">Status Integração</span>
-                                    <span className="inline-flex items-center gap-1 text-xs font-bold text-green-700">
-                                        <span className="material-symbols-outlined text-[16px]">check_circle</span>
+                                <div className="bg-slate-50/50 p-3 sm:p-4 rounded-xl border border-slate-100 flex flex-col justify-between gap-1">
+                                    <span className="text-[9px] sm:text-[10px] font-bold text-primary/40 uppercase tracking-widest block">Status Integração</span>
+                                    <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold text-green-700">
+                                        <span className="material-symbols-outlined text-[15px] sm:text-[16px]">check_circle</span>
                                         Sincronizado
                                     </span>
                                 </div>
@@ -762,11 +762,34 @@ export default function Show({ livro, estatisticas_feiras, vendas, feiras, filte
 
                             {/* Section 1: Itens da Venda */}
                             <div>
-                                <h4 className="text-sm font-bold text-primary uppercase tracking-wider mb-3 flex items-center gap-2">
+                                <h4 className="text-xs sm:text-sm font-bold text-primary uppercase tracking-wider mb-2.5 sm:mb-3 flex items-center gap-2">
                                     <span className="material-symbols-outlined text-primary text-[18px]">menu_book</span>
                                     Livros / Produtos ({selectedVenda.itens_venda?.length || 0})
                                 </h4>
-                                <div className="border border-slate-100 rounded-xl overflow-x-auto">
+
+                                {/* Cards no mobile */}
+                                <div className="md:hidden border border-slate-100 rounded-xl divide-y divide-slate-100 overflow-hidden">
+                                    {selectedVenda.itens_venda && selectedVenda.itens_venda.length > 0 ? (
+                                        selectedVenda.itens_venda.map((item: any) => (
+                                            <div key={item.id} className="p-3 bg-white space-y-1.5 text-xs">
+                                                <p className="font-bold text-primary break-words leading-snug">{item.name}</p>
+                                                <div className="flex items-center justify-between gap-2 text-[11px] text-primary/70">
+                                                    <span>
+                                                        Qtd: <strong className="text-primary">{item.amount}</strong> • Unit: <span className="font-mono">{formatCurrency(item.unit_value)}</span>
+                                                    </span>
+                                                    <span className="font-mono font-extrabold text-primary shrink-0">{formatCurrency(item.total_value)}</span>
+                                                </div>
+                                            </div>
+                                        ))
+                                    ) : (
+                                        <div className="px-4 py-6 text-center text-primary/40 italic text-xs">
+                                            Nenhum produto cadastrado para esta venda.
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* Tabela no tablet/desktop */}
+                                <div className="hidden md:block border border-slate-100 rounded-xl overflow-x-auto">
                                     <table className="w-full min-w-[520px] text-left border-collapse text-xs">
                                         <thead>
                                             <tr className="bg-slate-50 border-b border-slate-100 text-primary/50 font-bold uppercase tracking-wider">
@@ -800,11 +823,46 @@ export default function Show({ livro, estatisticas_feiras, vendas, feiras, filte
 
                             {/* Section 2: Transações / Pagamentos */}
                             <div>
-                                <h4 className="text-sm font-bold text-primary uppercase tracking-wider mb-3 flex items-center gap-2">
+                                <h4 className="text-xs sm:text-sm font-bold text-primary uppercase tracking-wider mb-2.5 sm:mb-3 flex items-center gap-2">
                                     <span className="material-symbols-outlined text-primary text-[18px]">payments</span>
-                                    Transações de Pagamento / Métodos ({selectedVenda.pagamentos?.length || 0})
+                                    Transações / Pagamentos ({selectedVenda.pagamentos?.length || 0})
                                 </h4>
-                                <div className="border border-slate-100 rounded-xl overflow-x-auto">
+
+                                {/* Cards no mobile */}
+                                <div className="md:hidden border border-slate-100 rounded-xl divide-y divide-slate-100 overflow-hidden">
+                                    {selectedVenda.pagamentos && selectedVenda.pagamentos.length > 0 ? (
+                                        selectedVenda.pagamentos.map((p: any) => (
+                                            <div key={p.id} className="p-3 bg-white space-y-2 text-xs">
+                                                <div className="flex items-center justify-between gap-2">
+                                                    <div className="flex items-center gap-2 min-w-0">
+                                                        <span className="font-mono font-bold text-primary">#{p.pagamento_id_api}</span>
+                                                        <span className="px-2 py-0.5 bg-slate-100 rounded text-primary text-[10px] font-bold truncate">
+                                                            {p.payment_way}
+                                                        </span>
+                                                    </div>
+                                                    <span className="font-mono font-extrabold text-primary shrink-0">{formatCurrency(p.value)}</span>
+                                                </div>
+                                                <div className="grid grid-cols-2 gap-2 text-[11px]">
+                                                    <div className="min-w-0">
+                                                        <span className="block text-[9px] font-bold uppercase tracking-widest text-primary/40">Tag / Pulseira</span>
+                                                        <span className="font-mono text-primary break-all">{p.tag_code || "---"}</span>
+                                                    </div>
+                                                    <div className="min-w-0">
+                                                        <span className="block text-[9px] font-bold uppercase tracking-widest text-primary/40">Grupo / Escola</span>
+                                                        <span className="text-primary/70 break-words">{p.payment_group || "---"}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))
+                                    ) : (
+                                        <div className="px-4 py-6 text-center text-primary/40 italic text-xs">
+                                            Nenhum pagamento cadastrado para esta venda.
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* Tabela no tablet/desktop */}
+                                <div className="hidden md:block border border-slate-100 rounded-xl overflow-x-auto">
                                     <table className="w-full min-w-[520px] text-left border-collapse text-xs">
                                         <thead>
                                             <tr className="bg-slate-50 border-b border-slate-100 text-primary/50 font-bold uppercase tracking-wider">
@@ -846,10 +904,10 @@ export default function Show({ livro, estatisticas_feiras, vendas, feiras, filte
                         </div>
 
                         {/* Footer */}
-                        <div className="px-4 sm:px-8 py-4 border-t border-slate-100 flex items-center justify-end bg-slate-50/50">
+                        <div className="shrink-0 px-4 sm:px-8 py-3 sm:py-4 border-t border-slate-100 flex items-center justify-end bg-slate-50/50">
                             <button
                                 onClick={() => setSelectedVenda(null)}
-                                className="px-5 py-2.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary/95 transition-all active:scale-95 shadow-md shadow-primary/10"
+                                className="w-full sm:w-auto px-5 py-2.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary/95 transition-all active:scale-95 shadow-md shadow-primary/10"
                             >
                                 Fechar Detalhes
                             </button>
